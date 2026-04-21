@@ -44,7 +44,7 @@ const storyData = {
         ]
     },
 
-    // At school
+    at_school: {
         title: "À l'école...",
         text: "Les cours sont annulés. Tu es seul dans le bâtiment. Que fais-tu ?",
         choices: [
@@ -53,7 +53,7 @@ const storyData = {
         ]
     },
 
-    // Path A: Try to go home - Frostbite
+    frostbite_choice: {
         title: "Soins d'Urgence",
         text: "Tu souffres d'engelures (frostbite). Que choisis-tu pour te soigner ?",
         choices: [
@@ -64,7 +64,7 @@ const storyData = {
         ]
     },
 
-    // Path B: Stay at school
+    stay_at_school: {
         title: "Exploration de l'école",
         text: "Où vas-tu ?",
         choices: [
