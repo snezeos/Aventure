@@ -1,0 +1,214 @@
+:root {
+    --c-primary-bg: #1a1a1a;
+    --c-primary-text: #f9f7f4;
+    --c-secondary-text: #c0bfb8;
+    --c-accent-1: #d4af37;
+    --c-accent-2: #3EF28F;
+    --c-header-from: #2a2a2a;
+    --c-header-to: #3a3a3a;
+    --c-rank-1-bg: #2a2a2a;
+    --c-rank-2-bg: #252525;
+    --c-rank-3-bg: #2a2a2a;
+    --c-row-hover: #2a2a2a;
+    --c-border: #3a3a3a;
+    --c-gold: #d4af37;
+    --c-silver: #c0bfb8;
+    --c-bronze: #b8860b;
+    
+    --spacing-xs: 5px;
+    --spacing-sm: 10px;
+    --spacing-md: 15px;
+    --spacing-lg: 20px;
+    --spacing-xl: 30px;
+    --spacing-xxl: 40px;
+    
+    --font-size-sm: 14px;
+    --font-size-md: 16px;
+    --font-size-lg: 18px;
+    --font-size-xl: 2.5em;
+    
+    --transition-speed: 0.3s;
+}
+
+#scoreboardScreen {
+    padding: var(--spacing-xl) 0;
+}
+
+#scoreboardScreen h1 {
+    color: var(--c-primary-text);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    margin-bottom: var(--spacing-xl);
+    font-size: var(--font-size-xl);
+}
+
+.display-container {
+    background: #252525;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    margin-bottom: var(--spacing-xl);
+}
+
+.data-grid {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-grid thead {
+    background: linear-gradient(135deg, var(--c-header-from) 0%, var(--c-header-to) 100%);
+    color: var(--c-primary-text);
+}
+
+.data-grid th {
+    padding: var(--spacing-lg);
+    text-align: left;
+    font-weight: 600;
+    font-size: var(--font-size-md);
+    color: var(--c-primary-text);
+}
+
+.data-grid td {
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-bottom: 1px solid var(--c-border);
+    font-size: var(--font-size-md);
+    color: var(--c-primary-text);
+}
+
+.data-grid tbody tr {
+    transition: background-color var(--transition-speed) ease;
+}
+
+.data-grid tbody tr:hover {
+    background-color: var(--c-row-hover);
+}
+
+.data-grid tbody tr:first-child {
+    background-color: var(--c-rank-1-bg);
+}
+
+.data-grid tbody tr:nth-child(2) {
+    background-color: var(--c-rank-2-bg);
+}
+
+.data-grid tbody tr:nth-child(3) {
+    background-color: var(--c-rank-3-bg);
+}
+
+.position-1 {
+    color: var(--c-gold);
+    font-weight: bold;
+}
+
+.position-2 {
+    color: var(--c-silver);
+    font-weight: bold;
+}
+
+.position-3 {
+    color: var(--c-bronze);
+    font-weight: bold;
+}
+
+.entry-label {
+    font-weight: 600;
+    color: var(--c-primary-text);
+}
+
+.entry-value {
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #d4af37;
+}
+
+.entry-meta {
+    color: var(--c-secondary-text);
+}
+
+.state-loading {
+    text-align: center;
+    color: var(--c-secondary-text);
+    font-style: italic;
+}
+
+.state-empty {
+    text-align: center;
+    padding: var(--spacing-xxl) var(--spacing-md);
+    color: var(--c-secondary-text);
+    font-size: var(--font-size-lg);
+}
+
+.control-row {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.action-button {
+    padding: 12px 30px;
+    font-size: var(--font-size-md);
+    font-weight: 600;
+    border: 2px solid #3a3a3a;
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+    background: #2a2a2a;
+    color: var(--c-primary-text);
+}
+
+.action-button:hover {
+    background: #3a3a3a;
+    border-color: #d4af37;
+    transform: translateY(-2px);
+}
+
+.admin-btn {
+    background: #d4af37;
+    color: #1a1a1a;
+    font-weight: 700;
+}
+
+.admin-btn:hover {
+    background: #e6c547;
+    border-color: #1a1a1a;
+}
+
+.entry-answer {
+    color: var(--c-secondary-text);
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.metadata-panel {
+    background: #252525;
+    padding: var(--spacing-md) var(--spacing-lg);
+    text-align: center;
+    font-size: var(--font-size-sm);
+    color: var(--c-primary-text);
+    border-left: 3px solid #d4af37;
+}
+
+.metadata-panel p {
+    margin: var(--spacing-xs) 0;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    #scoreboardScreen h1 {
+        font-size: 2em;
+    }
+
+    .data-grid th,
+    .data-grid td {
+        padding: var(--spacing-sm);
+        font-size: var(--font-size-sm);
+    }
+
+    .control-row {
+        flex-direction: column;
+    }
+
+    #backBtn, #refreshBtn, #adminBtn {
+        width: 100%;
+    }
+}

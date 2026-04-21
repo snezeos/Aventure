@@ -1,0 +1,865 @@
+/* Copy Protection */
+* {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+input, textarea, button {
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+/* Variables */
+:root {
+    --primary-color: #1a1a1a;
+    --secondary-color: #2a2a2a;
+    --success-color: #27ae60;
+    --danger-color: #e74c3c;
+    --warning-color: #f39c12;
+    --text-light: #f9f7f4;
+    --text-dark: #f9f7f4;
+    --transition: all 0.3s ease;
+}
+
+/* Global Styles */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Georgia', 'Garamond', serif;
+    background: #1a1a1a;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-dark);
+}
+
+.container {
+    max-width: 800px;
+    width: 90%;
+    margin: 0 auto;
+}
+
+/* Screens */
+.screen {
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: var(--transition);
+}
+
+.screen.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Name Screen */
+#nameScreen {
+    padding: 40px 0;
+}
+
+.input-box {
+    background: #252525;
+    padding: 40px;
+    text-align: center;
+}
+
+#nameScreen h1 {
+    font-size: 2.5em;
+    margin-bottom: 40px;
+    color: var(--text-light);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+#nameInput {
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+    border: 2px solid #3a3a3a;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    transition: var(--transition);
+    background: #1a1a1a;
+    color: var(--text-light);
+}
+
+#nameInput:focus {
+    outline: none;
+    border-color: #d4af37;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+}
+
+#startBtn {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    font-weight: bold;
+    background: #2a2a2a;
+    color: var(--text-light);
+    border: 2px solid #3a3a3a;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+#startBtn:hover:not(:disabled) {
+    background: #3a3a3a;
+    border-color: #d4af37;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+#startBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Story Screen */
+#storyScreen {
+    padding: 20px 0;
+}
+
+.header {
+    background: #252525;
+    padding: 15px 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-left: 3px solid #d4af37;
+}
+
+.player-info {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+.story-content {
+    background: #252525;
+    padding: 40px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+#scenarioTitle {
+    color: #d4af37;
+    margin-top: 0;
+    font-size: 1.8em;
+}
+
+#scenarioText {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    color: var(--text-light);
+}
+
+.choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.choice-btn {
+    padding: 20px;
+    font-size: 16px;
+    font-weight: 600;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: var(--transition);
+    background: #2a2a2a;
+    color: var(--text-light);
+    text-align: left;
+}
+
+.choice-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.choice-btn.choice-a {
+    border-left: 5px solid #e74c3c;
+}
+
+.choice-btn.choice-a:hover {
+    background: rgba(231, 76, 60, 0.15);
+}
+
+.choice-btn.choice-b {
+    border-left: 5px solid #27ae60;
+}
+
+.choice-btn.choice-b:hover {
+    background: rgba(39, 174, 96, 0.15);
+}
+
+.choice-btn.choice-c {
+    border-left: 5px solid #f39c12;
+}
+
+.choice-btn.choice-c:hover {
+    background: rgba(243, 156, 18, 0.15);
+}
+
+.choice-btn.choice-d {
+    border-left: 5px solid #3498db;
+}
+
+.choice-btn.choice-d:hover {
+    background: rgba(52, 152, 219, 0.15);
+}
+
+/* End Screen */
+#endScreen {
+    padding: 40px 0;
+}
+
+.end-box {
+    background: #252525;
+    padding: 50px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+#endTitle {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    color: #d4af37;
+}
+
+#endMessage {
+    font-size: 18px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+    color: var(--text-light);
+}
+
+.final-stats {
+    background: #2a2a2a;
+    padding: 20px;
+    margin-bottom: 30px;
+    text-align: left;
+    display: inline-block;
+    border-left: 3px solid #d4af37;
+}
+
+.final-stats p {
+    margin: 8px 0;
+    font-size: 16px;
+    color: var(--text-light);
+}
+
+.end-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+#scoreboardBtn, #restartBtn {
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    border: 2px solid #3a3a3a;
+    cursor: pointer;
+    transition: var(--transition);
+    background: #2a2a2a;
+    color: var(--text-light);
+}
+
+#scoreboardBtn:hover {
+    background: #3a3a3a;
+    border-color: #d4af37;
+    transform: translateY(-2px);
+}
+
+#restartBtn:hover {
+    background: #3a3a3a;
+    border-color: #d4af37;
+    transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .choices {
+        grid-template-columns: 1fr;
+    }
+
+    #scenarioTitle {
+        font-size: 1.4em;
+    }
+
+    #nameScreen h1 {
+        font-size: 2em;
+    }
+
+    .end-box {
+        padding: 30px 20px;
+    }
+
+    #endTitle {
+        font-size: 2em;
+    }
+}
+
+/* Riddle Screen */
+#riddleScreen {
+    padding: 40px 0;
+}
+
+.riddle-box {
+    background: #252525;
+    padding: 50px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+.riddle-box h1 {
+    font-size: 2.5em;
+    margin-bottom: 30px;
+    color: #d4af37;
+}
+
+.riddle-content {
+    background: #2a2a2a;
+    padding: 30px;
+    margin-bottom: 30px;
+    border-left: 5px solid #d4af37;
+    text-align: left;
+}
+
+.riddle-text {
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--text-light);
+    font-style: italic;
+    margin: 0;
+}
+
+.riddle-stats {
+    background: #2a2a2a;
+    padding: 20px;
+    margin-bottom: 30px;
+    text-align: left;
+    display: inline-block;
+    border-left: 3px solid #d4af37;
+}
+
+.riddle-stats p {
+    margin: 8px 0;
+    font-size: 16px;
+    color: var(--text-light);
+}
+
+.answer-box {
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#riddleAnswer {
+    padding: 15px;
+    font-size: 16px;
+    border: 2px solid #3a3a3a;
+    box-sizing: border-box;
+    transition: var(--transition);
+    background: #1a1a1a;
+    color: var(--text-light);
+}
+
+#riddleAnswer:focus {
+    outline: none;
+    border-color: #d4af37;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+}
+
+#submitAnswerBtn {
+    padding: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    background: #27ae60;
+    color: var(--text-light);
+    border: 2px solid #27ae60;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+#submitAnswerBtn:hover {
+    background: #229954;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+#submitAnswerBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.secondary-btn {
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    border: 2px solid #3a3a3a;
+    cursor: pointer;
+    transition: var(--transition);
+    background: #2a2a2a;
+    color: var(--text-light);
+}
+
+.secondary-btn:hover {
+    background: #3a3a3a;
+    border-color: #d4af37;
+    transform: translateY(-2px);
+}
+
+.feedback {
+    font-size: 16px;
+    margin-top: 10px;
+    min-height: 20px;
+}
+
+.feedback .success {
+    color: var(--success-color);
+    font-weight: 600;
+}
+
+.feedback .error {
+    color: var(--danger-color);
+    font-weight: 600;
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    background: #252525;
+    margin: 10% auto;
+    padding: 40px;
+    border: 2px solid #d4af37;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    width: 90%;
+    max-width: 500px;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.close {
+    color: #d4af37;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.close:hover {
+    color: #f9f7f4;
+}
+
+.modal h2 {
+    color: #d4af37;
+    margin-top: 0;
+    font-size: 2em;
+}
+
+.admin-section {
+    text-align: left;
+}
+
+.admin-section h3 {
+    color: var(--text-light);
+    font-size: 1.3em;
+    margin-bottom: 15px;
+}
+
+.admin-section p {
+    color: var(--text-light);
+    font-size: 16px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+#adminPassword {
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+    border: 2px solid #3a3a3a;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    transition: var(--transition);
+    background: #1a1a1a;
+    color: var(--text-light);
+}
+
+#adminPassword:focus {
+    outline: none;
+    border-color: #d4af37;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+}
+
+.danger-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    background: var(--danger-color);
+    color: var(--text-light);
+    border: 2px solid var(--danger-color);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.danger-btn:hover {
+    background: #c0392b;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+#adminFeedback {
+    margin-top: 20px;
+    font-size: 16px;
+    min-height: 20px;
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 768px) {
+    body {
+        min-height: 100vh;
+        padding: 10px;
+    }
+
+    .container {
+        width: 95%;
+    }
+
+    /* Name Screen Mobile */
+    #nameScreen h1 {
+        font-size: 2em;
+        margin-bottom: 30px;
+    }
+
+    .input-box {
+        padding: 30px 20px;
+    }
+
+    #nameInput {
+        padding: 12px;
+        font-size: 16px;
+    }
+
+    #startBtn {
+        padding: 12px;
+        font-size: 16px;
+    }
+
+    /* Story Screen Mobile */
+    .header {
+        padding: 12px 15px;
+        margin-bottom: 15px;
+    }
+
+    .player-info {
+        font-size: 14px;
+        flex-wrap: wrap;
+    }
+
+    .story-content {
+        padding: 25px 15px;
+    }
+
+    #scenarioTitle {
+        font-size: 1.5em;
+        margin-bottom: 15px;
+    }
+
+    #scenarioText {
+        font-size: 16px;
+        margin-bottom: 20px;
+        line-height: 1.5;
+    }
+
+    .choices {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .choice-btn {
+        padding: 15px 12px;
+        font-size: 15px;
+    }
+
+    /* Riddle Screen Mobile */
+    .riddle-box {
+        padding: 30px 20px;
+    }
+
+    .riddle-box h1 {
+        font-size: 2em;
+        margin-bottom: 20px;
+    }
+
+    .riddle-content {
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    .riddle-text {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .riddle-stats {
+        display: block;
+        padding: 15px;
+        margin-bottom: 20px;
+        width: 100%;
+    }
+
+    .riddle-stats p {
+        font-size: 14px;
+        margin: 6px 0;
+    }
+
+    .answer-box {
+        margin-bottom: 20px;
+        gap: 10px;
+    }
+
+    #riddleAnswer {
+        padding: 12px;
+        font-size: 16px;
+    }
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.modal-content {
+    background-color: #252525;
+    margin: 5% auto;
+    padding: 30px;
+    border: 1px solid #d4af37;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 5px;
+    color: var(--text-light);
+}
+
+.close {
+    color: #d4af37;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+    color: #e6c547;
+}
+
+.admin-section {
+    margin-top: 20px;
+}
+
+.admin-section h3 {
+    color: #d4af37;
+    margin-bottom: 15px;
+}
+
+.admin-section p {
+    margin-bottom: 15px;
+    color: #c0bfb8;
+}
+
+#adminPassword {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    background: #1a1a1a;
+    color: var(--text-light);
+    border: 2px solid #3a3a3a;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+#adminPassword:focus {
+    outline: none;
+    border-color: #d4af37;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+}
+
+.danger-btn {
+    width: 100%;
+    padding: 12px;
+    background: #e74c3c;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 3px;
+    transition: var(--transition);
+}
+
+.danger-btn:hover {
+    background: #c0392b;
+}
+    }
+
+    #submitAnswerBtn {
+        padding: 12px;
+        font-size: 15px;
+    }
+
+    #skipRiddleBtn {
+        padding: 12px;
+        width: 100%;
+    }
+
+    /* End Screen Mobile */
+    .end-box {
+        padding: 25px 15px;
+    }
+
+    #endTitle {
+        font-size: 2em;
+        margin-bottom: 10px;
+    }
+
+    #endMessage {
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+
+    .final-stats {
+        padding: 15px;
+        margin-bottom: 20px;
+        width: 100%;
+        display: block;
+    }
+
+    .final-stats p {
+        font-size: 14px;
+        margin: 6px 0;
+    }
+
+    .end-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #scoreboardBtn, #restartBtn {
+        width: 100%;
+        padding: 12px;
+        font-size: 15px;
+    }
+
+    /* Modal Mobile */
+    .modal-content {
+        margin: 20% auto;
+        padding: 25px 20px;
+        width: 95%;
+        max-width: 90%;
+    }
+
+    .modal h2 {
+        font-size: 1.5em;
+    }
+
+    .admin-section h3 {
+        font-size: 1.1em;
+    }
+
+    .admin-section p {
+        font-size: 14px;
+    }
+
+    #adminPassword {
+        padding: 12px;
+        font-size: 16px;
+    }
+
+    .danger-btn {
+        padding: 12px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: 100%;
+        padding: 0 10px;
+    }
+
+    #nameScreen h1 {
+        font-size: 1.7em;
+        margin-bottom: 20px;
+    }
+
+    .input-box {
+        padding: 20px 15px;
+    }
+
+    #scenarioTitle {
+        font-size: 1.3em;
+    }
+
+    #scenarioText {
+        font-size: 15px;
+    }
+
+    .riddle-box h1 {
+        font-size: 1.7em;
+    }
+
+    .riddle-text {
+        font-size: 15px;
+    }
+
+    #endTitle {
+        font-size: 1.7em;
+    }
+
+    .modal-content {
+        margin: 10% auto;
+        padding: 20px 15px;
+    }
+
+    .close {
+        font-size: 24px;
+    }
+}

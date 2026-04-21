@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classement - Aventure: La Tempête de Neige</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="scoreboard.css">
+</head>
+<body>
+    <div id="scoreboardScreen" class="screen active">
+        <div class="container">
+            <h1>Global Rankings</h1>
+            
+            <div class="display-container">
+                <table class="data-grid">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Player</th>
+                            <th>Score</th>
+                            <th>Answer</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scoresTableBody">
+                        <tr>
+                            <td colspan="5" class="state-loading">Loading rankings...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="control-row">
+                <button id="backBtn" class="action-button">Return to Game</button>
+                <button id="refreshBtn" class="action-button">Refresh</button>
+                <button id="adminBtn" class="action-button admin-btn">Admin Panel</button>
+            </div>
+
+            <div class="metadata-panel">
+                <p id="resultCount"></p>
+                <p id="lastUpdate"></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Admin Panel</h2>
+            <div class="admin-section">
+                <h3>Reset Scoreboard</h3>
+                <p>This will permanently delete all scores. Enter the password to confirm.</p>
+                <input type="password" id="adminPassword" placeholder="Enter admin password">
+                <button id="resetBtn" class="danger-btn">Reset Scoreboard</button>
+                <div id="adminFeedback" class="feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <script async src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script async src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <script defer src="../firebase-config.js"></script>
+    <script defer src="scoreboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aventure: La Tempête de Neige</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="nameScreen" class="screen active">
+        <div class="container">
+            <h1>Aventure: La Tempête de Neige</h1>
+            <div class="input-box">
+                <input type="text" id="nameInput" placeholder="Entrez votre prénom et nom de famille..." maxlength="30">
+                <button id="startBtn" disabled>Commencer l'aventure</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="storyScreen" class="screen">
+        <div class="container">
+            <div class="header">
+                <div class="player-info">
+                    <span id="playerName"></span> - Score: <span id="scoreDisplay">0</span> | Temps: <span id="timerDisplay">0:00</span>
+                </div>
+            </div>
+
+            <div class="story-content">
+                <h2 id="scenarioTitle"></h2>
+                <p id="scenarioText"></p>
+
+                <div id="choicesContainer" class="choices">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="riddleScreen" class="screen">
+        <div class="container">
+            <div class="riddle-box">
+                <h1>Énigme Finale</h1>
+                <div class="riddle-content">
+                    <p class="riddle-text">
+                        Je suis un mélange de vie et de mort,<br>
+                        Je transforme les restes sans effort.<br>
+                        Épluchures, feuilles et marc de café,<br>
+                        Avec le temps, je deviens fertilité.<br>
+                        Qui suis-je?
+                    </p>
+                </div>
+                <div class="riddle-stats">
+                    <p><strong>Joueur:</strong> <span id="riddlePlayerName"></span></p>
+                    <p><strong>Score:</strong> <span id="riddleScore"></span> pts</p>
+                    <p><strong>Temps:</strong> <span id="riddleTime"></span></p>
+                </div>
+                <div class="answer-box">
+                    <input type="text" id="riddleAnswer" placeholder="Entrez votre réponse..." autocomplete="off">
+                    <button id="submitAnswerBtn">Soumettre</button>
+                </div>
+                <div id="answerFeedback" class="feedback"></div>
+                <button id="skipRiddleBtn" class="secondary-btn">Passer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="endScreen" class="screen">
+        <div class="container">
+            <div class="end-box">
+                <h1 id="endTitle"></h1>
+                <p id="endMessage"></p>
+                <div class="final-stats">
+                    <p><strong>Joueur:</strong> <span id="finalName"></span></p>
+                    <p><strong>Score Final:</strong> <span id="finalScore"></span></p>
+                    <p><strong>Temps:</strong> <span id="finalTime"></span></p>
+                    <p><strong>Réponse à l'Énigme:</strong> <span id="finalAnswer">-</span></p>
+                </div>
+                <div class="end-buttons">
+                    <button id="scoreboardBtn">Voir le Classement</button>
+                    <button id="restartBtn">Recommencer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script async src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script async src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <script>
+        if (!Element.prototype.closest) {
+            Element.prototype.closest = function(s) {
+                var el = this;
+                do {
+                    if (el.matches(s)) return el;
+                    el = el.parentElement || el.parentNode;
+                } while (el !== null && el.nodeType === 1);
+                return null;
+            };
+        }
+        if (!Element.prototype.matches) {
+            Element.prototype.matches = Element.prototype.msMatchesSelector || Element.prototype.webkitMatchesSelector;
+        }
+    </script>
+    <script defer src="story.js"></script>
+    <script defer src="firebase-config.js"></script>
+    <script defer src="script.js"></script>
+</body>
+</html>
