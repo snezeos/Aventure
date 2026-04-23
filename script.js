@@ -30,8 +30,43 @@ const answerFeedback = document.getElementById('answerFeedback');
 document.addEventListener('DOMContentLoaded', () => {
     setupCopyProtection();
     setupEventListeners();
+    checkBanStatus();
     loadSavedUsername();
 });
+
+async function checkBanStatus() {
+    const sessionToken = getOrCreateSessionToken();
+    const isBanned = await isSessionBanned(sessionToken);
+    
+    if (isBanned) {
+        showBanScreen();
+    }
+}
+
+function showBanScreen() {
+    // Hide all screens and show ban screen
+    document.getElementById('nameScreen').classList.remove('active');
+    document.getElementById('storyScreen').classList.remove('active');
+    document.getElementById('riddleScreen').classList.remove('active');
+    document.getElementById('endScreen').classList.remove('active');
+    
+    // Create and show ban screen
+    const banScreen = document.createElement('div');
+    banScreen.id = 'banScreen';
+    banScreen.className = 'screen ban-screen active';
+    banScreen.innerHTML = `
+        <div class="ban-container">
+            <h1 style="color: #ff0000; font-size: 48px;">BANNED</h1>
+            <p style="color: #ff0000; font-size: 24px; margin: 20px 0;">You were banned for inappropriate content.</p>
+            <p style="color: #ff0000; font-size: 16px;">Your session token has been logged and your IP address has been recorded.</p>
+        </div>
+    `;
+    
+    document.body.appendChild(banScreen);
+    
+    // Disable all interactions
+    document.body.style.overflow = 'hidden';
+}
 
 function setupCopyProtection() {
     document.addEventListener('contextmenu', (e) => {
@@ -61,6 +96,20 @@ function setupCopyProtection() {
 function setupEventListeners() {
     nameInput.addEventListener('input', (e) => {
         startBtn.disabled = e.target.value.trim() === '';
+    });
+
+    nameInput.addEventListener('blur', async (e) => {
+        const name = e.target.value.trim();
+        if (name) {
+            const badWord = detectBadWords(name);
+            if (badWord) {
+                const sessionToken = getOrCreateSessionToken();
+                await banUserSession(sessionToken, `Name: "${name}" - Detected: "${badWord}"`);
+                showBanScreen();
+                e.target.value = '';
+                startBtn.disabled = true;
+            }
+        }
     });
 
     startBtn.addEventListener('click', startGame);
@@ -185,6 +234,21 @@ async function submitRiddleAnswer() {
     const answer = riddleAnswer.value.trim();
     if (!answer) {
         answerFeedback.innerHTML = '<span class="error">Veuillez entrer une réponse.</span>';
+        return;
+    }
+
+    // Check for bad words in riddle answer
+    const badWord = detectBadWords(answer);
+    if (badWord) {
+        const sessionToken = getOrCreateSessionToken();
+        await banUserSession(sessionToken, `Riddle Answer: "${answer}" - Detected: "${badWord}"`);
+        answerFeedback.innerHTML = '<span class="error">Réponse inappropriée détectée. Vous avez été banni.</span>';
+        submitAnswerBtn.disabled = true;
+        riddleAnswer.disabled = true;
+        
+        setTimeout(() => {
+            showBanScreen();
+        }, 2000);
         return;
     }
 

@@ -9,59 +9,6 @@ function setupEventListeners() {
     });
 
     document.getElementById('refreshBtn').addEventListener('click', loadScores);
-    document.getElementById('adminBtn').addEventListener('click', openAdminModal);
-    
-    const modal = document.getElementById('adminModal');
-    const closeBtn = document.querySelector('.close');
-    const resetBtn = document.getElementById('resetBtn');
-    const adminPassword = document.getElementById('adminPassword');
-
-    closeBtn.addEventListener('click', () => {
-        modal.style.display = 'none';
-    });
-
-    window.addEventListener('click', (e) => {
-        if (e.target === modal) {
-            modal.style.display = 'none';
-        }
-    });
-
-    resetBtn.addEventListener('click', handleResetScoreboard);
-    
-    adminPassword.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') {
-            handleResetScoreboard();
-        }
-    });
-}
-
-function openAdminModal() {
-    document.getElementById('adminModal').style.display = 'block';
-    document.getElementById('adminPassword').focus();
-    document.getElementById('adminFeedback').innerHTML = '';
-    document.getElementById('adminPassword').value = '';
-}
-
-async function handleResetScoreboard() {
-    const password = document.getElementById('adminPassword').value;
-    const feedback = document.getElementById('adminFeedback');
-    
-    if (!password) {
-        feedback.innerHTML = '<span class="error">Please enter the password.</span>';
-        return;
-    }
-
-    try {
-        await resetScoreboard(password);
-        feedback.innerHTML = '<span class="success">Scoreboard reset successfully!</span>';
-        setTimeout(() => {
-            document.getElementById('adminModal').style.display = 'none';
-            loadScores();
-        }, 1500);
-    } catch (error) {
-        feedback.innerHTML = '<span class="error">Invalid password or error resetting scoreboard.</span>';
-        console.error('Error:', error);
-    }
 }
 
 async function loadScores() {
